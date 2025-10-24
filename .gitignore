@@ -1,0 +1,16 @@
+# IntelliJ IDEA
+.idea/
+*.iml
+*.iws
+
+# Build artifacts
+out/
+build/
+target/
+
+# Dependency folders
+node_modules/
+
+# Log files
+*.log
+*.tmp

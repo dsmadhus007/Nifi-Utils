@@ -1,0 +1,58 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<project xmlns="http://maven.apache.org/POM/4.0.0"
+         xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+         xsi:schemaLocation="http://maven.apache.org/POM/4.0.0 http://maven.apache.org/xsd/maven-apache.org.xsd">
+    <modelVersion>4.0.0</modelVersion>
+    <parent>
+        <groupId>org.apache.nifi</groupId>
+        <artifactId>nifi-extension-bundles</artifactId>
+        <version>2.6.0</version>
+    </parent>
+
+    <groupId>org.madhu</groupId>
+    <artifactId>nifi-utils-bundle-root</artifactId>
+    <version>2.6.0</version>
+    <packaging>pom</packaging>
+    <properties>
+        <project.build.sourceEncoding>UTF-8</project.build.sourceEncoding>
+        <maven.compiler.source>11</maven.compiler.source> <!-- NiFi 2.x uses Java 11+ -->
+        <maven.compiler.target>11</maven.compiler.target>
+        <!-- Define DJL and PyTorch versions -->
+        <djl.version>0.27.0</djl.version>
+        <pytorch.native.version>2.1.0</pytorch.native.version>
+    </properties>
+    <repositories>
+        <repository>
+            <id>sonatype-oss-snapshots</id>
+            <name>Sonatype OSS Snapshots Repository</name>
+            <url>https://oss.sonatype.org/content/repositories/releases/</url>
+            <releases>
+                <enabled>true</enabled>
+            </releases>
+            <snapshots>
+                <enabled>false</enabled>
+            </snapshots>
+        </repository>
+    </repositories>
+    <dependencyManagement>
+        <dependencies>
+            <dependency>
+                <groupId>ai.djl</groupId>
+                <artifactId>bom</artifactId>
+                <version>${djl.version}</version>
+                <type>pom</type>
+                <scope>import</scope>
+            </dependency>
+            <dependency>
+                <groupId>org.apache.commons</groupId>
+                <artifactId>commons-io</artifactId>
+                <version>2.16.1</version> <!-- Or a suitable version -->
+            </dependency>
+        </dependencies>
+    </dependencyManagement>
+    <modules>
+        <module>CustomProcessor</module>
+        <module>nifi-utils-nar</module>
+    </modules>
+
+</project>

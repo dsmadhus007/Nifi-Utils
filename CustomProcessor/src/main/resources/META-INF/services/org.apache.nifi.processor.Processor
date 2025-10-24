@@ -1,0 +1,3 @@
+org.apache.nifi.processors.nifiutils.MaliciousUrl
+org.apache.nifi.processors.nifiutils.MaliciousCommandProcessor
+org.apache.nifi.processors.nifiutils.SentimentAnalysisProcessor
